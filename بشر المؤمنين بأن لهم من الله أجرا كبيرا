@@ -1,0 +1,37 @@
+
+Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira/
+│
+├── GLOBAL_CHARTER.md
+├── AI_KNOWLEDGE_CHARTER.md
+│
+├── milyar/
+│   ├── charters/
+│   │   ├── billion_federation_charter.md
+│   │   ├── humanitarian_charter.md
+│   │   ├── technology_charter.md
+│   │   └── peace_charter.md
+│   │
+│   ├── governance/
+│   │   ├── governance_structure.md
+│   │   ├── membership_policy.md
+│   │   └── transparency_policy.md
+│   │
+│   ├── programs/
+│   │   ├── humanitarian/
+│   │   ├── artificial_intelligence/
+│   │   ├── peace_and_disarmament/
+│   │   └── scientific_research/
+│   │
+│   ├── calls/
+│   │   └── global_call.md
+│   │
+│   └── reports/
+│       ├── baseline_report.md
+│       └── quarterly_reports/
+│
+├── scripts/
+│   ├── validate_charters.py
+│   ├── membership_audit.py
+│   └── project_metrics.py
+│
+└── README.md
