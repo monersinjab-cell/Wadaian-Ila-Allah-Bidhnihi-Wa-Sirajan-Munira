@@ -1,0 +1,20 @@
+billion-system-initiative/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── charter/
+│   ├── ethics-and-peace.md
+│   ├── human-oversight-and-boundaries.md
+│   └── source-vs-commentary-policy.md
+├── schemas/
+│   ├── alert-event.schema.json
+│   └── dataset-source.schema.json
+├── src/
+│   ├── __init__.py
+│   ├── ingest_open_data.py
+│   └── validate_schema.py
+├── tests/
+│   ├── test_ingest_open_data.py
+│   └── test_validate_schema.py
+└── examples/
+    └── sample_disaster_alert.json
