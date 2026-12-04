@@ -1,0 +1,111 @@
+{
+  "document_title": "ميثاق الجمع",
+  "version": "1.0",
+  "core_themes": [
+    {
+      "id": "theme_1",
+      "title": "التوحيد والتسليم",
+      "principles": [
+        "التوكل على الله وتنزيهه",
+        "الإقرار بالقدرة والحكمة الإلهية"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "التدبر والتفكر",
+      "principles": [
+        "التأمل في آيات الكون والوحي",
+        "الالتزام بالتحقق والوضوح وعدم الاستعجال"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "البيان والسلام",
+      "principles": [
+        "الدعوة إلى الخير والنور",
+        "طلب الطمأنينة والسكينة"
+      ]
+    }
+  ]
+}
+
+
+import hashlib
+import json
+
+def generate_document_hash(text_content: str) -> str:
+    """ينشئ بصمة رقمية SHA-256 للتحقق من سلامة النص الأصلي وعدم تغييره."""
+    encoded_text = text_content.strip().encode('utf-8')
+    return hashlib.sha256(encoded_text).hexdigest()
+
+# مثال على الاستخدام مع نص الميثاق
+charter_text = """ميثاق الجمع
+التوحيد والتسليم، التدبر والتفكر، البيان والسلام."""
+
+document_signature = generate_document_hash(charter_text)
+
+output = {
+    "title": "ميثاق الجمع",
+    "integrity_hash_sha256": document_signature,
+    "status": "verified_source"
+}
+
+print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+STATE_FILE = Path("mيثاق_state.json")
+
+VALID_MODES = {
+    "activate": "تفعيل — استحضار النية والهداية وطلب العون",
+    "develop": "تطوير — تدبر المعنى وتحويله إلى عمل وسلوك عملي",
+    "lock": "قفل ذاتي — محاسبة النفس وكبح العجلة والالتزام بالحدود",
+}
+
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    return {
+        "current_mode": "lock",
+        "locked": True,
+        "logs": [],
+    }
+
+
+def save_state(state: dict) -> None:
+    STATE_FILE.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def apply_command(command: str, note: str = "") -> dict:
+    cmd = command.strip().lower()
+    if cmd not in VALID_MODES:
+        raise ValueError(f"أمر غير معروف: {command}. الأوامر المتاحة: {list(VALID_MODES.keys())}")
+
+    state = load_state()
+    state["current_mode"] = cmd
+    state["locked"] = (cmd == "lock")
+
+    entry = {
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "command": cmd,
+        "description": VALID_MODES[cmd],
+        "locked": state["locked"],
+        "note": note.strip(),
+    }
+    state["logs"].append(entry)
+    save_state(state)
+    return entry
+
+
+if __name__ == "__main__":
+    result = apply_command("activate", "بداية جلسة عمل وتدبر بنية واضحة")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
