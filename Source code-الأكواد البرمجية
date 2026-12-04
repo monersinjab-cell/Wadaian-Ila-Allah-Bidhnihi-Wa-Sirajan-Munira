@@ -1,0 +1,104 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+
+
+def compute_sha256(file_path: Path) -> str:
+    h = hashlib.sha256()
+    with file_path.open("rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_repository_registry(
+    repo_root: str,
+    mappings_file: str = "quran_links.json",
+    output_file: str = "registry_index.json",
+) -> dict:
+    root = Path(repo_root).resolve()
+    mappings_path = root / mappings_file
+
+    if not mappings_path.exists():
+        raise FileNotFoundError(f"لم يتم العثور على ملف الربط: {mappings_path}")
+
+    with mappings_path.open("r", encoding="utf-8") as f:
+        raw_links = json.load(f)
+
+    # raw_links المتوقع: [{"file": "src/app.py", "ref": "18:85", "role": "سبب/مسار معالجة"}]
+    linked_files = {}
+    broken_causes = []
+
+    for entry in raw_links:
+        rel_file = entry.get("file", "")
+        ref = entry.get("ref", "")
+        role = entry.get("role", "")
+        target = root / rel_file
+
+        if not rel_file or not target.exists() or not target.is_file():
+            broken_causes.append({
+                "file": rel_file,
+                "ref": ref,
+                "reason": "missing_or_invalid_file",
+            })
+            continue
+
+        linked_files[rel_file] = {
+            "ref": ref,
+            "role": role,
+            "size_bytes": target.stat().st_size,
+            "sha256": compute_sha256(target),
+        }
+
+    unlinked_files = []
+    ignore_dirs = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+
+    for current_dir, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ignore_dirs]
+        for fname in filenames:
+            full_path = Path(current_dir) / fname
+            rel_path = full_path.relative_to(root).as_posix()
+            if rel_path not in linked_files and rel_path not in {mappings_file, output_file}:
+                unlinked_files.append(rel_path)
+
+    registry = {
+        "system": "quran_reference_registry",
+        "root": str(root),
+        "linked_count": len(linked_files),
+        "unlinked_count": len(unlinked_files),
+        "broken_causes_count": len(broken_causes),
+        "linked_files": linked_files,
+        "unlinked_files": sorted(unlinked_files),
+        "broken_causes": broken_causes,
+    }
+
+    out_path = root / output_file
+    with out_path.open("w", encoding="utf-8") as f:
+        json.dump(registry, f, ensure_ascii=False, indent=2)
+
+    return registry
+
+
+if __name__ == "__main__":
+    result = build_repository_registry(".")
+    print(
+        f"مرتبط: {result['linked_count']} | "
+        f"غير مرتبط: {result['unlinked_count']} | "
+        f"روابط منقطعة: {result['broken_causes_count']}"
+    )
+
+
+[
+  {
+    "file": "src/self_activate.py",
+    "ref": "19:25",
+    "role": "تفعيل الفحص المحلي وإنتاج التقرير عند تحقق المدخلات"
+  },
+  {
+    "file": "src/pipeline_step.py",
+    "ref": "18:85",
+    "role": "تتبع مسار التنفيذ خطوة بخطوة عبر مدخلات مضبوطة"
+  }
+]
+
