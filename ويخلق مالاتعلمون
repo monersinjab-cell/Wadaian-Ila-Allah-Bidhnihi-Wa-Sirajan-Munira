@@ -1,0 +1,179 @@
+cd /data/data/com.termux/files/home/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira || exit 1
+
+set -e
+
+DIR="milyar/milyar-ai-human-development-simulator"
+
+if [ -e "$DIR" ]; then
+    echo "توقف: المجلد موجود مسبقًا، لن يتم استبدال ملفاته."
+    exit 1
+fi
+
+mkdir -p "$DIR"
+
+cat > "$DIR/simulator.py" <<'PY'
+#!/usr/bin/env python3
+"""
+Milyar AI & Human Development Simulator
+
+Educational simulation:
+- Artificial neural network learning
+- Conceptual biological development stages
+- Comparison of computational and biological systems
+
+This is not a biological manufacturing system.
+"""
+
+import random
+import json
+from pathlib import Path
+
+
+def simulate_ai_learning():
+    """Train a simple artificial neuron on AND-gate examples."""
+
+    examples = [
+        ([0, 0], 0),
+        ([0, 1], 0),
+        ([1, 0], 0),
+        ([1, 1], 1),
+    ]
+
+    weights = [random.uniform(-1, 1) for _ in range(2)]
+    bias = random.uniform(-1, 1)
+    learning_rate = 0.1
+
+    for epoch in range(1000):
+        for inputs, target in examples:
+            output = 1 if (
+                sum(w * x for w, x in zip(weights, inputs)) + bias
+            ) >= 0 else 0
+
+            error = target - output
+
+            for i in range(len(weights)):
+                weights[i] += learning_rate * error * inputs[i]
+
+            bias += learning_rate * error
+
+    results = []
+
+    for inputs, target in examples:
+        score = sum(w * x for w, x in zip(weights, inputs)) + bias
+        prediction = 1 if score >= 0 else 0
+
+        results.append({
+            "inputs": inputs,
+            "expected": target,
+            "prediction": prediction,
+            "correct": prediction == target
+        })
+
+    return {
+        "weights": weights,
+        "bias": bias,
+        "results": results
+    }
+
+
+def simulate_conceptual_development():
+    """
+    Illustrative stages only.
+    Not a biological growth model or experimental protocol.
+    """
+
+    stages = [
+        {
+            "stage": 1,
+            "name": "Cellular organization",
+            "concept": "Cells organize and perform specialized functions."
+        },
+        {
+            "stage": 2,
+            "name": "Differentiation",
+            "concept": "Cells acquire different roles."
+        },
+        {
+            "stage": 3,
+            "name": "Nervous system development",
+            "concept": "Nervous system structures develop over time."
+        },
+        {
+            "stage": 4,
+            "name": "Learning and experience",
+            "concept": "The developing brain changes through experience."
+        }
+    ]
+
+    return stages
+
+
+def compare_systems():
+    return [
+        {
+            "biological_system": "Neurons",
+            "artificial_system": "Artificial network units",
+            "comparison": "Both can be studied as interconnected systems."
+        },
+        {
+            "biological_system": "Learning and experience",
+            "artificial_system": "Training data",
+            "comparison": "Both involve changes influenced by inputs."
+        },
+        {
+            "biological_system": "Biological memory",
+            "artificial_system": "Model parameters",
+            "comparison": "They are not equivalent mechanisms."
+        }
+    ]
+
+
+def main():
+    report = {
+        "project": "Milyar AI & Human Development Simulator",
+        "simulation_type": "Educational and conceptual",
+        "ai_learning": simulate_ai_learning(),
+        "conceptual_development": simulate_conceptual_development(),
+        "comparison": compare_systems(),
+        "limitations": [
+            "This program does not create humans.",
+            "The development stages are illustrative.",
+            "The artificial neuron is not a biological neuron.",
+            "No biological experiments or external systems are controlled."
+        ]
+    }
+
+    output = Path("simulation_results.json")
+    output.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+    print("Milyar simulator completed.")
+    print("Results saved to:", output)
+
+    for item in report["ai_learning"]["results"]:
+        print(item)
+
+
+if __name__ == "__main__":
+    main()
+PY
+
+cat > "$DIR/README.md" <<'EOF'
+# Milyar AI & Human Development Simulator
+
+An educational Python project exploring:
+
+- Artificial neural network learning
+- Conceptual stages of human development
+- Comparisons between biological and artificial systems
+
+## Requirements
+
+Python 3.8 or later.
+
+## Run
+
+```bash
+python simulator.py
