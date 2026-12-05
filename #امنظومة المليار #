@@ -1,0 +1,65 @@
+cd "$HOME/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira" && \
+git pull --ff-only origin main && \
+mkdir -p milyar && \
+cat > milyar/auto_activation.py <<'PY'
+#!/usr/bin/env python3
+# منظومة المليار — التفعيل الذكي الآمن
+
+import json
+import os
+import time
+from pathlib import Path
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parent
+LOG = ROOT / "activation_log.jsonl"
+STATE = ROOT / "activation_state.json"
+
+VERSES = [
+    "أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ",
+    "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",
+    "وَلَا تَعْتَدُوا ۚ إِنَّ اللَّهَ لَا يُحِبُّ الْمُعْتَدِينَ",
+    "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ"
+]
+
+def record(event, details):
+    entry = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "event": event,
+        "details": details
+    }
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print(event, details)
+
+def activate():
+    state = {
+        "system": "منظومة المليار",
+        "status": "active",
+        "mode": "safe_automatic",
+        "verses": VERSES,
+        "external_actions": False,
+        "last_activation": datetime.now(timezone.utc).isoformat()
+    }
+
+    STATE.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    record("ACTIVATED", "تم تفعيل وضع التشغيل الذكي الآمن")
+    record("QURAN_REFERENCE", "الآيات مرجعية للتأمل وليست أوامر تنفيذية")
+
+def main():
+    print("منظومة المليار — بدء التفعيل")
+    activate()
+
+    while True:
+        record("HEARTBEAT", "النظام يعمل ضمن الوضع الآمن")
+        time.sleep(3600)
+
+if __name__ == "__main__":
+    main()
+PY
+python -m py_compile milyar/auto_activation.py && \
+python milyar/auto_activation.py
