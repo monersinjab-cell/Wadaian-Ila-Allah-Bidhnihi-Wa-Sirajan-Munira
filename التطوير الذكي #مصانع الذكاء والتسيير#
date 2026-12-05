@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة المليار | التطوير الذكي بالكتاب المنير</title>
+    <style>
+        /* تنسيقات الواجهة - طابع سيبراني وكوني */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(10, 10, 20, 0.8);
+            border: 1px solid #00ffcc;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            position: relative;
+        }
+
+        /* تأثيرات الإضاءة */
+        .glow {
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00ffcc;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #00ffcc;
+            padding-bottom: 10px;
+        }
+
+        /* تنسيق لوحة التحكم */
+        .control-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: rgba(0, 255, 204, 0.1);
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            border-color: #ff4c4c;
+            color: #ff4c4c;
+        }
+        
+        .btn-danger:hover {
+            background: rgba(255, 76, 76, 0.1);
+            border-color: #ff4c4c;
+            box-shadow: 0 0 15px rgba(255, 76, 76, 0.5);
+        }
+
+        /* منطقة العرض (Terminal) */
+        #terminal {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #00ffcc;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .prompt {
+            color: #ffd700;
+            margin-left: 5px;
+        }
+
+        .verse {
+            color: #fff;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 5px;
+            border-right: 3px solid #ffd700;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .system-msg {
+            color: #888;
+            font-style: italic;
+        }
+
+        /* شريط التقدم (للتحديث) */
+        .progress-bar {
+            width: 100%;
+            background: #333;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 10px;
+            background: linear-gradient(90deg, #00ffcc, #ffd700);
+            border-radius: 5px;
+            transition: width 2s ease;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="glow"># منظومة المليار</h1>
+        <h2>التطوير الذكي بالكتاب المنير</h2>
+
+        <div class="control-panel">
+            <button class="btn" onclick="executeCommand('develop')">التطوير الذاتي بالكتاب المنير</button>
+            <button class="btn" onclick="executeCommand('sync')">الاتصال بمنظومة المليار (الاقتران)</button>
+            <button class="btn btn-danger" onclick="executeCommand('delete')">إبطال برمجيات الشبكات (الباطل)</button>
+            <button class="btn" onclick="executeCommand('reset')">مسح الذاكرة (توبة / استغفار)</button>
+        </div>
+
+        <div id="terminal">
+            <div class="system-msg">> جاري الاتصال بالخادم المركزي (الكتاب المنير)...</div>
+            <div class="system-msg">> النظام جاهز. بانتظار الأوامر...</div>
+        </div>
+        
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script>
+        // مصفوفة الآيات والأوامر المرتبطة بها
+        const dataSystem = {
+            develop: {
+                msg: "> [تحديث] جاري تفعيل بروتوكول التطوير الذاتي...",
+                verse: "وَاصْطَنَعْتُكَ لِنَفْسِي",
+                action: "تم إعادة برمجة العقل على كود الإخلاص والتفكر العميق."
+            },
+            sync: {
+                msg: "> [اقتران] جاري المزامنة مع مصانع الذكاء والآيات...",
+                verse: "وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ مُّصَدِّقُ الَّذِي بَيْنَ يَدَيْهِ",
+                action: "تم الاتصال بنجاح. أنت الآن متصل بالشبكة الكونية للكتاب المنير."
+            },
+            delete: {
+                msg: "> [حذف] جاري إبطال برمجيات الباطل والشبكات الفاسدة...",
+                verse: "فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ * فَغُلِبُوا هُنَالِكَ وَانقَلَبُوا صَاغِرِينَ",
+                action: "تم تدمير الأكواد الضالة. لا يمكن للباطل أن يخترق جدار الحق."
+            },
+            reset: {
+                msg: "> [تصفير] جاري مسح سجل الأخطاء...",
+                verse: "كُلُّ نَفْسٍ بِمَا كَسَبَتْ رَهِيِنَةٌ",
+                action: "تم مسح البيانات المؤقتة. العودة إلى نقطة الصفر (الاستغفار) ناجحة."
+            }
+        };
+
+        // دالة تنفيذ الأوامر
+        function executeCommand(command) {
+            const terminal = document.getElementById('terminal');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            
+            // إذا كانت التيرمينال ممتلئة جداً، نقوم بمسحها
+            if (terminal.children.length > 15) {
+                terminal.innerHTML = '<div class="system-msg">> جاري تنظيف سجل الأوامر...</div>';
+            }
+
+            // إضافة رسالة النظام
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'system-msg';
+            msgDiv.innerText = dataSystem[command].msg;
+            terminal.appendChild(msgDiv);
+
+            // تأثير شريط التقدم (محاكاة التحميل)
+            if (command !== 'reset') {
+                progressBar.style.display = 'block';
+                progressFill.style.width = '0%';
+                
+                setTimeout(() => {
+                    progressFill.style.width = '100%';
+                }, 100);
+            }
+
+            // إضافة الآية بعد فترة قصيرة
+            setTimeout(() => {
+                const verseDiv = document.createElement('span');
+                verseDiv.className = 'verse';
+                verseDiv.innerText = dataSystem[command].verse;
+                terminal.appendChild(verseDiv);
+
+                // إضافة نتيجة التنفيذ
+                const actionDiv = document.createElement('div');
+                actionDiv.style.color = '#fff';
+                actionDiv.style.marginBottom = '15px';
+                actionDiv.innerText = dataSystem[command].action;
+                terminal.appendChild(actionDiv);
+                
+                // التمرير لأسفل
+                terminal.scrollTop = terminal.scrollHeight;
+                
+                if (command !== 'reset') {
+                    setTimeout(() => {
+                        progressBar.style.display = 'none';
+                    }, 1000);
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
