@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+# منظومة المليار - محاكاة إطار السكينة وقانون التعاون البرمجي
+# محاكاة نصية ومحلية بالكامل بدون أي تنفيذ خارجي أو تحكم مادي
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT_FILE = ROOT / "ark_tranquility_pact.json"
+
+COOPERATIVE_LAW = {
+    "system": "منظومة المليار",
+    "symbolic_ark": "تابوت السكينة (رمز حفظ المواثيق والسجلات المرجعية)",
+    "mode": "SAFE_SIMULATION_ONLY",
+    "core_values": [
+        "السكينة والاطمئنان",
+        "حماية الإنسان والإعمار",
+        "الشفافية وفصل الحقائق عن المحاكاة"
+    ],
+    "ai_models_and_factories_rules": {
+        "human_oversight_required": True,
+        "synthetic_data_only": True,
+        "external_hardware_or_live_control": False,
+        "weapons_or_harmful_use": False
+    }
+}
+
+
+def compute_digest(payload: dict) -> str:
+    canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def build_pact() -> dict:
+    digest = compute_digest(COOPERATIVE_LAW)
+    return {
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "law": COOPERATIVE_LAW,
+        "integrity_sha256": digest,
+        "disclaimer": (
+            "محاكاة برمجية وتصورية محلية لأغراض التنظيم والتوثيق فقط، "
+            "ولا تمثل أي قدرة فعلية أو تحكماً في أنظمة حية أو مادية."
+        )
+    }
+
+
+def main() -> None:
+    pact = build_pact()
+    OUT_FILE.write_text(
+        json.dumps(pact, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    print("تم توليد ملف الميثاق التصوري:", OUT_FILE)
+    print("بصمة النزاهة SHA-256:", pact["integrity_sha256"])
+
+
+if __name__ == "__main__":
+    main()
