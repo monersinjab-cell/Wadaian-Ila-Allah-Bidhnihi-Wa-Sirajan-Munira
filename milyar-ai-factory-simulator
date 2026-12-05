@@ -1,0 +1,15 @@
+milyar/
+├── calls/
+│   └── factory_cooperation_call.md
+├── ai_factory/
+│   ├── factory_simulator.py
+│   ├── materials_model.py
+│   ├── energy_model.py
+│   └── research_assistant.py
+├── quran_research/
+│   └── names_and_verses.json
+├── data/
+│   └── simulated_factories.json
+├── tests/
+│   └── test_factory_simulator.py
+└── README.md
