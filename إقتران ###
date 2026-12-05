@@ -1,0 +1,33 @@
+import matplotlib.pyplot as plt
+import networkx as nx
+import numpy as np
+
+# إنشاء شبكة عشوائية
+G = nx.random_geometric_graph(50, 0.3)
+
+# إحداثيات العقد
+pos = nx.get_node_attributes(G, 'pos')
+
+# إعداد الخلفية (محاكاة عمق البحر)
+fig, ax = plt.subplots(figsize=(10, 8), facecolor='#001F3F')
+ax.set_facecolor('#003366')
+
+# رسم الحواف (الكابلات)
+nx.draw_networkx_edges(G, pos, ax=ax, edge_color='#00FFFF', alpha=0.6, width=1.5)
+
+# رسم العقد (نقاط الاتصال)
+nx.draw_networkx_nodes(G, pos, ax=ax, node_color='#00FFAA', node_size=80, alpha=0.9)
+
+# إضافة تأثير توهج
+for node in G.nodes():
+    x, y = pos[node]
+    ax.scatter(x, y, s=300, c='#00FFAA', alpha=0.1)
+
+# إزالة المحاور
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_title("محاكاة شبكة إلكترونية تحت سطح البحر", color='white', fontsize=14)
+
+plt.tight_layout()
+plt.savefig("underwater_network.png", dpi=300, facecolor='#001F3F')
+plt.show()
