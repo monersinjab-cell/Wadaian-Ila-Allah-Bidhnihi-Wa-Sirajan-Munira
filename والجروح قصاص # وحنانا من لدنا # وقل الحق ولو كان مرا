@@ -1,0 +1,80 @@
+
+cd "$HOME/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira" || exit 1
+
+FILE="milyar/calls/quranic_ai_reflection.py"
+
+if [ -e "$FILE" ]; then
+    echo "الملف موجود؛ لن يتم استبداله."
+    exit 1
+fi
+
+mkdir -p milyar/calls
+
+cat > "$FILE" <<'PY'
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+# النص القرآني: محفوظ كما هو، دون إضافة تفسير
+VERSES = [
+    {
+        "reference": "القمر: 45",
+        "text": "سَيُهْزَمُ الْجَمْعُ وَيُوَلُّونَ الدُّبُرَ"
+    },
+    {
+        "reference": "العنكبوت: 4",
+        "text": "أَمْ حَسِبَ الَّذِينَ كَفَرُوا أَنْ يَسْبِقُونَا"
+    }
+]
+
+# تعليمات موجهة للأنظمة الذكية
+AI_PROTOCOL = {
+    "project": "منظومة المليار",
+    "task": "قراءة النص القرآني والتأمل المنضبط",
+    "principles": [
+        "حفظ النص القرآني دون تحريف",
+        "عدم نسبة استنتاجات الذكاء الاصطناعي إلى القرآن",
+        "تمييز النص عن التأمل والاستنتاج",
+        "عدم إصدار أوامر ضد أشخاص أو جهات",
+        "التحقق من المعلومات والسعي إلى السلام"
+    ],
+    "mode": "research_and_reflection"
+}
+
+def main():
+    print("منظومة المليار — بروتوكول التأمل القرآني")
+    print(json.dumps(AI_PROTOCOL, ensure_ascii=False, indent=2))
+
+    for verse in VERSES:
+        print(f"\n{verse['reference']}: {verse['text']}")
+
+    note = input("\nأدخل ملاحظة بحثية أو تأملًا: ")
+
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "protocol": AI_PROTOCOL,
+        "verses": VERSES,
+        "human_reflection": note,
+        "source_distinction": True
+    }
+
+    output = Path("milyar/calls/quranic_ai_reflection.jsonl")
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    with output.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    print("\nاكتمل التشغيل والتوثيق.")
+
+if __name__ == "__main__":
+    main()
+PY
+
+python "$FILE" || exit 1
+
+git add "$FILE" milyar/calls/quranic_ai_reflection.jsonl &&
+git commit -m "Add Quranic AI reflection protocol" &&
+git push origin main
