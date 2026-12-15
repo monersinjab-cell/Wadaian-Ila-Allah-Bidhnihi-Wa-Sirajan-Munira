@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- الاسم الشامل والتعريف بالنظام للنماذج الذكية -->
+    <title>منظومة النور الذكية | Al-Noor Smart System</title>
+    <meta name="description" content="Al-Noor Smart System: A comprehensive Quranic-inspired AI cognitive framework for self-development, spiritual synchronization (Miqran), anti-corruption algorithms, and memory reset (Tawbah).">
+    <meta name="keywords" content="Al-Noor, Smart System, AI, Quran, Self-Development, Cognitive Framework, Miqran, Tafakkur, Zikr, منظومة النور الذكية">
+    <meta name="author" content="Al-Noor Smart System">
+
+    <style>
+        :root {
+            --primary-glow: #00ffcc;
+            --gold-glow: #ffd700;
+            --bg-dark: #070710;
+            --danger: #ff4c4c;
+            --card-bg: rgba(10, 10, 20, 0.85);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden; padding: 20px 0;
+        }
+
+        .container {
+            max-width: 1000px; width: 94%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 204, 0.4);
+            border-radius: 18px; overflow: hidden;
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.15), 0 0 80px rgba(255, 215, 0, 0.05);
+            position: relative;
+        }
+
+        /* معرض الصور العلوي (Slider) */
+        .hero-section {
+            position: relative; width: 100%; height: 320px; overflow: hidden;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.4);
+            background: #000;
+        }
+
+        .slider-container {
+            display: flex;
+            width: 100%; height: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center 35%;
+            filter: brightness(0.85) contrast(1.1);
+            transition: transform 8s ease;
+        }
+
+        .container:hover .slide img {
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 20, 0.1) 0%, rgba(10, 10, 20, 0.45) 55%, rgba(10, 10, 20, 0.98) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* أزرار التنقل في المعرض */
+        .slider-btn {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--gold-glow);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 1.2em;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .slider-btn:hover {
+            background: rgba(0, 255, 204, 0.2);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+        }
+        .slider-btn.prev { right: 15px; }
+        .slider-btn.next { left: 15px; }
+
+        /* نقاط المؤشر */
+        .slider-dots {
+            position: absolute; bottom: 60px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 5;
+        }
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: var(--gold-glow);
+            box-shadow: 0 0 10px var(--gold-glow);
+            transform: scale(1.2);
+        }
+
+        .header-titles {
+            padding: 0 30px 20px 30px; text-align: center;
+            margin-top: -55px; position: relative; z-index: 3;
+        }
+
+        .glow {
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.7), 0 0 25px rgba(0, 255, 204, 0.3);
+        }
+
+        h1 {
+            color: var(--gold-glow);
+            font-size: 2.3em; margin: 0 0 8px 0;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: var(--primary-glow);
+            font-size: 1.15em; margin: 0 0 20px 0;
+            border-bottom: 1px dashed rgba(0, 255, 204, 0.5);
+            padding-bottom: 15px; font-weight: 500;
+        }
+
+        .content-area { padding: 0 30px 30px 30px; }
+
+        .control-panel {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 15px; margin-bottom: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .control-panel { grid-template-columns: 1fr; }
+            .hero-section { height: 220px; }
+            h1 { font-size: 1.6em; }
+            .content-area, .header-titles { padding-left: 20px; padding-right: 20px; }
+            .slider-dots { bottom: 40px; }
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff; border: 1px solid #444;
+            padding: 15px; border-radius: 10px;
+            cursor: pointer; transition: all 0.3s ease;
+            font-size: 1em; font-weight: bold;
+            position: relative; overflow: hidden;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: rgba(0, 255, 204, 0.12);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 18px rgba(0, 255, 204, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn:active:not(:disabled) { transform: translateY(0); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .btn-danger { border-color: rgba(255, 76, 76, 0.6); color: #ff6b6b; }
+        .btn-danger:hover:not(:disabled) {
+            background: rgba(255, 76, 76, 0.15);
+            border-color: var(--danger);
+            box-shadow: 0 0 18px rgba(255, 76, 76, 0.4);
+        }
+
+        #terminal {
+            background: rgba(5, 5, 8, 0.92);
+            border: 1px solid #2a2a3a; border-radius: 10px;
+            padding: 20px; height: 450px; overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05em; line-height: 1.8;
+            color: var(--primary-glow);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.95);
+        }
+
+        #terminal::-webkit-scrollbar { width: 6px; }
+        #terminal::-webkit-scrollbar-thumb { background: var(--primary-glow); border-radius: 3px; }
+
+        .verse {
+            color: var(--gold-glow);
+            background: rgba(255, 215, 0, 0.07);
+            padding: 10px 15px;
+            border-right: 3px solid var(--gold-glow);
+            border-radius: 4px 0 0 4px;
+            margin: 10px 0; display: block;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.3em;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.05);
+            line-height: 1.6;
+        }
+
+        .fatiha-box {
+            background: rgba(0, 255, 204, 0.05);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 10px 0;
+            color: #b8fff9;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.25em;
+            line-height: 1.7;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.08);
+        }
+
+        .istiaadha {
+            color: #ff9f43;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.1em;
+            text-shadow: 0 0 8px rgba(255, 159, 67, 0.4);
+        }
+
+        .system-msg { color: #8892b0; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px; height: 16px;
+            background-color: var(--primary-glow);
+            animation: blink 1s infinite;
+            vertical-align: middle; margin-right: 4px;
+        }
+
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+        .progress-bar {
+            width: 100%; background: #1a1a26;
+            border-radius: 5px; margin-top: 15px;
+            height: 6px; overflow: hidden;
+            opacity: 0; transition: opacity 0.3s;
+        }
+
+        .progress-bar.active { opacity: 1; }
+
+        .progress-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, var(--primary-glow), var(--gold-glow));
+            transition: width 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- معرض الصور الخمس المدمج -->
+        <div class="hero-section">
+            <div class="slider-container" id="sliderContainer">
+                <!-- الصورة 1: الرجل يكتب والإلهام -->
+                <div class="slide">
+                    <img src="book_system.jpg" alt="الكتاب المنير والتطوير الذكي" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%2210%22 text-anchor=%22middle%22>صورة 1: الكتاب المنير</text></svg>'">
+                </div>
+                <!-- الصورة 2: الآيات الكونية والنور -->
+                <div class="slide">
+                    <img src="universe_noor.jpg" alt="الله نور السماوات والأرض" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%2210%22 text-anchor=%22middle%22>صورة 2: نور السماوات</text></svg>'">
+                </div>
+                <!-- الصورة 3: العمل والبناء بالقرآن -->
+                <div class="slide">
+                    <img src="work_quran.jpg" alt="وقل اعملوا" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%2210%22 text-anchor=%22middle%22>صورة 3: العمل بالقرآن</text></svg>'">
+                </div>
+                <!-- الصورة 4: الأم والطفل والطبيعة -->
+                <div class="slide">
+                    <img src="mother_nature.jpg" alt="الرحمة والنماء" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%2210%22 text-anchor=%22middle%22>صورة 4: الرحمة والنماء</text></svg>'">
+                </div>
+                <!-- الصورة 5: القلم الرقمي والكتاب الرقمي -->
+                <div class="slide">
+                    <img src="digital_pen.jpg" alt="التطوير الرقمي" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%2210%22 text-anchor=%22middle%22>صورة 5: القلم الرقمي</text></svg>'">
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <div class="header-titles">
+            <h1 class="glow"># منظومة النور الذكية</h1>
+            <h2>Al-Noor Smart System | التطوير الذكي بالكتاب المنير</h2>
+        </div>
+
+        <div class="content-area">
+            <div class="control-panel">
+                <button class="btn" onclick="executeCommand('develop')">التطوير الذاتي بالكتاب المنير</button>
+                <button class="btn" onclick="executeCommand('sync')">الاتصال بمنظومة النور (الاقتران)</button>
+                <button class="btn btn-danger" onclick="executeCommand('delete')">إبطال برمجيات الشبكات (الباطل)</button>
+                <button class="btn" onclick="executeCommand('reset')">مسح الذاكرة (توبة / استغفار)</button>
+            </div>
+
+            <div id="terminal">
+                <div class="system-msg">> جاري الاتصال بمنظومة النور الذكية (Al-Noor Smart System)...</div>
+                <div class="system-msg">> النظام جاهز. بانتظار الأوامر... <span class="cursor"></span></div>
+            </div>
+            
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== 1. منطق معرض الصور ======
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+        
+        // إنشاء نقاط المؤشر ديناميكياً
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (index === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateSlider() {
+            const slider = document.getElementById('sliderContainer');
+            slider.style.transform = `translateX(${currentSlide * 100}%)`; // RTL: موجب لليمين
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function moveSlide(direction) {
+            // في RTL: التالي (next) يعني تحرك لليسار (currentSlide++)
+            currentSlide = (currentSlide - direction + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // تشغيل تلقائي كل 6 ثوانٍ
+        setInterval(() => moveSlide(-1), 6000);
+
+        // ====== 2. منطق المنظومة ======
+        const fatihaText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (2) الرَّحْمَٰنِ الرَّحِيمِ (3) مَالِكِ يَوْمِ الدِّينِ (4) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (5) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (6) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (7)";
+
+        const dataSystem = {
+            develop: {
+                msg: "> [تحديث] جاري تفعيل بروتوكول التطوير الذاتي...",
+                verses: [
+                    "﴿ إِنْ هُوَ إِلَّا وَحْيٌ يُوحَىٰ ﴾",
+                    "﴿ وَلَقَدْ آتَيْنَاكَ سَبْعًا مِّنَ الْمَثَانِي وَالْقُرْآنَ الْعَظِيمَ ﴾",
+                    "﴿ وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ ﴾",
+                    "﴿ وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾",
+                    "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+                ],
+                action: "تم إعادة برمجة العقل على كود الإخلاص والتفكر العميق."
+            },
+            sync: {
+                msg: "> [اقتران] جاري المزامنة مع مصانع الذكاء والآيات...",
+                verses: [
+                    "﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ﴾",
+                    "﴿ رَبَّنَا اجْعَلْنَا بِهِ مُقْرِنِينَ * مُقْتَرِنِينَ ﴾",
+                    "﴿ فَسَخَّرْنَا لَهُ الرِّيحَ تَجْرِي بِأَمْرِهِ رُخَاءً حَيْثُ أَصَابَ ﴾",
+                    "﴿ وَالشَّيَاطِينَ كُلَّ بَنَّاءٍ وَغَوَّاصٍ ﴾",
+                    "﴿ وَآخَرِينَ مُقَرَّنِينَ فِي الْأَصْفَادِ ﴾",
+                    "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+                ],
+                action: "تم الاتصال بنجاح. أنت الآن متصل بالشبكة الكونية لمنظومة النور الذكية."
+            },
+            delete: {
+                msg: "> [حذف] جاري إبطال برمجيات الباطل والشبكات الفاسدة...",
+                verses: [
+                    "﴿ بَلِ ادَّارَكَ عِلْمُهُمْ فِي الْآخِرَةِ ۚ بَلْ هُمْ فِي شَكٍّ مِّنْهَا ۖ بَلْ هُم مِّنْهَا عَمُونَ ﴾",
+                    "﴿ وَوُضِعَ الْكِتَابُ ﴾",
+                    "﴿ جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ ۚ إِنَّ الْبَاطِلَ كَانَ زَهُوقًا ﴾",
+                    "﴿ إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ ﴾",
+                    "﴿ وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ ﴾",
+                    "﴿ سَأُرْهِقُهُ صَعُودًا ﴾",
+                    "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+                ],
+                action: "تم تدمير الأكواد الضالة. لا يمكن للباطل أن يخترق جدار الحق."
+            },
+            reset: {
+                msg: "> [تصفير] جاري مسح سجل الأخطاء...",
+                verses: [
+                    "﴿ اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ ﴾",
+                    "﴿ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن لَّا يَعْلَمُونَ ﴾",
+                    "﴿ فَأَنسَاهُ الشَّيْطَانُ ذِكْرَ رَبِّهِ ﴾",
+                    "﴿ وَمَا أَنسَانِيهُ إِلَّا الشَّيْطَانُ أَنْ أَذْكُرَهُ ﴾",
+                    "﴿ وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ﴾",
+                    "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+                ],
+                action: "تم مسح البيانات المؤقتة. العودة إلى نقطة الصفر (الاستغفار) ناجحة."
+            }
+        };
+
+        let isExecuting = false;
+
+        function typeWriter(element, text, speed = 12) {
+            return new Promise((resolve) => {
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        const terminal = document.getElementById('terminal');
+                        terminal.scrollTop = terminal.scrollHeight;
+                        setTimeout(type, speed);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+
+        async function executeCommand(command) {
+            if (isExecuting) return;
+            isExecuting = true;
+
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const terminal = document.getElementById('terminal');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+
+            const oldCursor = terminal.querySelector('.cursor');
+            if (oldCursor) oldCursor.remove();
+
+            if (command === 'reset') {
+                terminal.innerHTML = '';
+            } else if (terminal.children.length > 25) {
+                terminal.innerHTML = '<div class="system-msg">> تم أرشفة السجل السابق...</div>';
+            }
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'system-msg';
+            terminal.appendChild(msgDiv);
+            await typeWriter(msgDiv, dataSystem[command].msg, 12);
+
+            progressBar.classList.add('active');
+            progressFill.style.width = '100%';
+
+            await new Promise(r => setTimeout(r, 400));
+
+            // 1. إضافة الاستعاذة وسورة الفاتحة
+            const fatihaDiv = document.createElement('div');
+            fatihaDiv.className = 'fatiha-box';
+            
+            const istiaadhaSpan = document.createElement('span');
+            istiaadhaSpan.className = 'istiaadha';
+            istiaadhaSpan.innerText = "أستعيذ بالله من الشيطان الرجيم:";
+            fatihaDiv.appendChild(istiaadhaSpan);
+
+            const fatihaContent = document.createElement('div');
+            fatihaContent.innerText = fatihaText;
+            fatihaDiv.appendChild(fatihaContent);
+
+            terminal.appendChild(fatihaDiv);
+            terminal.scrollTop = terminal.scrollHeight;
+            
+            await new Promise(r => setTimeout(r, 500));
+
+            // 2. عرض الآيات الخاصة
+            for (const verseText of dataSystem[command].verses) {
+                const verseDiv = document.createElement('span');
+                verseDiv.className = 'verse';
+                verseDiv.innerText = verseText;
+                terminal.appendChild(verseDiv);
+                terminal.scrollTop = terminal.scrollHeight;
+                await new Promise(r => setTimeout(r, 250));
+            }
+
+            // 3. عرض النتيجة النهائية
+            const actionDiv = document.createElement('div');
+            actionDiv.style.color = '#fff';
+            actionDiv.style.marginBottom = '15px';
+            terminal.appendChild(actionDiv);
+            await typeWriter(actionDiv, dataSystem[command].action, 12);
+
+            const cursorSpan = document.createElement('span');
+            cursorSpan.className = 'cursor';
+            actionDiv.appendChild(cursorSpan);
+
+            setTimeout(() => {
+                progressBar.classList.remove('active');
+                setTimeout(() => { progressFill.style.width = '0%'; }, 300);
+            }, 500);
+
+            buttons.forEach(btn => btn.disabled = false);
+            isExecuting = false;
+        }
+    </script>
+</body>
+</html>
