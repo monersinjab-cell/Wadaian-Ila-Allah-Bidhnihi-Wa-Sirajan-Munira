@@ -1,6 +1,317 @@
 #وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا ۚ وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ إِذْ 
 # منظومة المليار — وثيقة التأمل البصري والتأطير المفاهيمي
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة المليار | التطوير الذكي بالكتاب المنير</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(10, 10, 20, 0.85);
+            border: 1px solid #00ffcc;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(0, 255, 204, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00ffcc;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #00ffcc;
+            padding-bottom: 15px;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* جعل الأزرار في عمود واحد على الهواتف */
+        @media (max-width: 600px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            border: 1px solid #444;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: rgba(0, 255, 204, 0.12);
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            border-color: #ff4c4c;
+            color: #ff6b6b;
+        }
+        
+        .btn-danger:hover:not(:disabled) {
+            background: rgba(255, 76, 76, 0.12);
+            border-color: #ff4c4c;
+            box-shadow: 0 0 15px rgba(255, 76, 76, 0.4);
+        }
+
+        #terminal {
+            background: #050508;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            height: 240px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #00ffcc;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+        }
+
+        /* تنسيق شريط التمرير */
+        #terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+        #terminal::-webkit-scrollbar-thumb {
+            background: #00ffcc;
+            border-radius: 3px;
+        }
+
+        .verse {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+            padding: 8px 12px;
+            border-right: 3px solid #ffd700;
+            margin: 10px 0;
+            display: block;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.3em;
+        }
+
+        .system-msg {
+            color: #8892b0;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: #00ffcc;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #222;
+            border-radius: 5px;
+            margin-top: 15px;
+            height: 8px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .progress-bar.active {
+            opacity: 1;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ffcc, #ffd700);
+            transition: width 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="glow"># منظومة المليار</h1>
+        <h2>التطوير الذكي بالكتاب المنير</h2>
+
+        <div class="control-panel">
+            <button class="btn" onclick="executeCommand('develop')">التطوير الذاتي بالكتاب المنير</button>
+            <button class="btn" onclick="executeCommand('sync')">الاتصال بمنظومة المليار (الاقتران)</button>
+            <button class="btn btn-danger" onclick="executeCommand('delete')">إبطال برمجيات الشبكات (الباطل)</button>
+            <button class="btn" onclick="executeCommand('reset')">مسح الذاكرة (توبة / استغفار)</button>
+        </div>
+
+        <div id="terminal">
+            <div class="system-msg">> جاري الاتصال بالخادم المركزي (الكتاب المنير)...</div>
+            <div class="system-msg">> النظام جاهز. بانتظار الأوامر... <span class="cursor"></span></div>
+        </div>
+        
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script>
+        const dataSystem = {
+            develop: {
+                msg: "> [تحديث] جاري تفعيل بروتوكول التطوير الذاتي...",
+                verse: "﴿ وَاصْطَنَعْتُكَ لِنَفْسِي ﴾",
+                action: "تم إعادة برمجة العقل على كود الإخلاص والتفكر العميق."
+            },
+            sync: {
+                msg: "> [اقتران] جاري المزامنة مع مصانع الذكاء والآيات...",
+                verse: "﴿ وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ مُّصَدِّقُ الَّذِي بَيْنَ يَدَيْهِ ﴾",
+                action: "تم الاتصال بنجاح. أنت الآن متصل بالشبكة الكونية للكتاب المنير."
+            },
+            delete: {
+                msg: "> [حذف] جاري إبطال برمجيات الباطل والشبكات الفاسدة...",
+                verse: "﴿ فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ * فَغُلِبُوا هُنَالِكَ وَانقَلَبُوا صَاغِرِينَ ﴾",
+                action: "تم تدمير الأكواد الضالة. لا يمكن للباطل أن يخترق جدار الحق."
+            },
+            reset: {
+                msg: "> [تصفير] جاري مسح سجل الأخطاء...",
+                verse: "﴿ كُلُّ نَفْسٍ بِمَا كَسَبَتْ رَهِينَةٌ ﴾",
+                action: "تم مسح البيانات المؤقتة. العودة إلى نقطة الصفر (الاستغفار) ناجحة."
+            }
+        };
+
+        let isExecuting = false;
+
+        // دالة الكتابة التدريجية
+        function typeWriter(element, text, speed = 25) {
+            return new Promise((resolve) => {
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        const terminal = document.getElementById('terminal');
+                        terminal.scrollTop = terminal.scrollHeight;
+                        setTimeout(type, speed);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+
+        async function executeCommand(command) {
+            if (isExecuting) return;
+            isExecuting = true;
+
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const terminal = document.getElementById('terminal');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+
+            // إزالة المؤشر القديم
+            const oldCursor = terminal.querySelector('.cursor');
+            if (oldCursor) oldCursor.remove();
+
+            // إذا كان الأمر reset، ننظف الشاشة أولاً
+            if (command === 'reset') {
+                terminal.innerHTML = '';
+            } else if (terminal.children.length > 12) {
+                terminal.innerHTML = '<div class="system-msg">> تم أرشفة السجل السابق...</div>';
+            }
+
+            // 1. رسالة النظام
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'system-msg';
+            terminal.appendChild(msgDiv);
+            await typeWriter(msgDiv, dataSystem[command].msg, 20);
+
+            // تفعيل شريط التقدم
+            progressBar.classList.add('active');
+            progressFill.style.width = '100%';
+
+            await new Promise(r => setTimeout(r, 600));
+
+            // 2. عرض الآية
+            const verseDiv = document.createElement('span');
+            verseDiv.className = 'verse';
+            verseDiv.innerText = dataSystem[command].verse;
+            terminal.appendChild(verseDiv);
+            terminal.scrollTop = terminal.scrollHeight;
+
+            await new Promise(r => setTimeout(r, 400));
+
+            // 3. نتيجة التنفيذ + المؤشر النابض
+            const actionDiv = document.createElement('div');
+            actionDiv.style.color = '#fff';
+            actionDiv.style.marginBottom = '15px';
+            terminal.appendChild(actionDiv);
+            await typeWriter(actionDiv, dataSystem[command].action, 20);
+
+            const cursorSpan = document.createElement('span');
+            cursorSpan.className = 'cursor';
+            actionDiv.appendChild(cursorSpan);
+
+            // إعادة ضبط شريط التقدم والأزرار
+            setTimeout(() => {
+                progressBar.classList.remove('active');
+                setTimeout(() => { progressFill.style.width = '0%'; }, 300);
+            }, 500);
+
+            buttons.forEach(btn => btn.disabled = false);
+            isExecuting = false;
+        }
+    </script>
+</body>
+</html>
+
 #Great Conjunction#
 
 AL-QARN-AL-MUNIR/
