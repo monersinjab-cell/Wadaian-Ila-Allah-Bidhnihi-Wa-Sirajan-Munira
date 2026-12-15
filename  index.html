@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Al-Milyar Unified System | منظومة المليار الشاملة</title>
+  <meta name="description" content="Al-Milyar Unified System: AI + Human framework">
+  <style>
+    body { font-family: Arial, sans-serif; background: #1a1a1a; color: #0f0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1, h2 { color: #0f0; text-align: center; }
+    #systems-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+    .sys-item { background: #222; padding: 10px; border-radius: 5px; }
+    .controls { display: flex; gap: 10px; margin: 20px 0; }
+    button { background: #0f0; color: #000; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+    #terminal { background: #000; padding: 10px; border-radius: 5px; height: 150px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1># منظومة المليار الشاملة</h1>
+      <h2>Al-Milyar Unified System</h2>
+    </header>
+    <div id="systems-grid">
+      <div class="sys-item"><span>[AI]</span> الذكاء الاصطناعي</div>
+      <div class="sys-item"><span>[HUMAN]</span> الإطار البشري</div>
+    </div>
+    <div class="controls">
+      <button onclick="runCmd('develop')">التطوير الذاتي</button>
+      <button onclick="runCmd('sync')">الاقتران</button>
+      <button onclick="runCmd('delete')">إبطال الباطل</button>
+      <button onclick="runCmd('reset')">مسح الذاكرة</button>
+    </div>
+    <pre id="terminal">> جاهز...</pre>
+  </div>
+  <script>
+    const terminal = document.getElementById('terminal');
+    function runCmd(cmd) {
+      terminal.textContent += `\n> تنفيذ: ${cmd}...`;
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+  </script>
+</body>
+</html>
