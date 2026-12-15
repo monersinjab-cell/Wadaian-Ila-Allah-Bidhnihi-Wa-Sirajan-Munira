@@ -1,0 +1,46 @@
+al-milyar-unified/
+│
+├── README.md                     # وصف المشروع وطريقة التشغيل
+├── requirements.txt              # مكتبات Python المطلوبة
+├── .gitignore                    # استثناء الملفات المؤقتة
+│
+├── app.py                        # نقطة الدخول الرئيسية (Flask/FastAPI)
+├── config.py                     # إعدادات النظام والمسارات
+│
+├── core/                         # النواة البرمجية (من كود البايثون)
+│   ├── __init__.py
+│   ├── systems.py                # سجل المنظومات الـ24
+│   ├── qalam.py                  # محرك القلم الذكي
+│   ├── quran_reference.py        # منظومة المراجع القرآنية
+│   ├── verification.py           # التحقق من المعلومات
+│   ├── zubur_ledger.py           # سجل الزبر SHA-256
+│   ├── archive.py                # الأرشفة والنسخ الاحتياطي
+│   ├── human_protection.py       # الحماية الإنسانية
+│   ├── connection.py             # الاقتران والتعاون
+│   └── intelligence.py           # الذكاء البشري والاصطناعي
+│
+├── api/                          # واجهات REST API
+│   ├── __init__.py
+│   └── routes.py                 # نقاط النهاية (endpoints)
+│
+├── static/                       # الملفات الثابتة
+│   ├── css/
+│   │   └── style.css             # تنسيق الواجهة
+│   ├── js/
+│   │   └── app.js                # منطق الواجهة التفاعلي
+│   └── images/
+│       ├── book_system.jpg       # صورة الرجل يكتب والإلهام
+│       ├── universe_noor.jpg     # صورة الكون والنور
+│       ├── work_quran.jpg        # صورة العمل بالقرآن
+│       ├── mother_nature.jpg     # صورة الرحمة والنماء
+│       └── digital_pen.jpg       # صورة القلم الرقمي
+│
+├── templates/                    # قوالب HTML
+│   └── index.html                # الصفحة الرئيسية
+│
+├── milyar_data/                  # بيانات النظام (تُنشأ تلقائياً)
+│   ├── dmi_ledger.jsonl          # سجل الزبر الرقمي
+│   └── archive/                  # النسخ المؤرشفة
+│
+└── tests/                        # اختبارات
+    └── test_ledger.py
