@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة المليار الشاملة | Al-Milyar Unified System</title>
+    <meta name="description" content="Al-Milyar Unified System: A comprehensive AI + Human framework combining Quranic references, SHA-256 ledger, verification, human protection, and smart AI interfaces.">
+    <meta name="keywords" content="Al-Milyar, Unified System, AI, Quran, SHA-256, Zubur Ledger, Human Protection">
+
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --gold: #ffd700;
+            --bg: #070710;
+            --danger: #ff4c4c;
+            --card: rgba(10, 10, 20, 0.85);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            color: #e0e0e0;
+            display: flex; justify-content: center;
+            min-height: 100vh; overflow-x: hidden; padding: 20px 0;
+        }
+        .container {
+            max-width: 1100px; width: 95%;
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 204, 0.4);
+            border-radius: 18px; overflow: hidden;
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.15);
+        }
+
+        /* المعرض */
+        .hero-section {
+            position: relative; width: 100%; height: 280px; overflow: hidden;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.4);
+            background: #000;
+        }
+        .slider-container { display: flex; width: 100%; height: 100%; transition: transform 0.8s ease-in-out; }
+        .slide { min-width: 100%; height: 100%; position: relative; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: brightness(0.85); }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(10,10,20,0.1) 0%, rgba(10,10,20,0.45) 55%, rgba(10,10,20,0.98) 100%);
+            pointer-events: none; z-index: 2;
+        }
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: var(--gold);
+            border: 1px solid rgba(255,215,0,0.4); width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer; z-index: 5; font-size: 1.2em;
+        }
+        .slider-btn.prev { right: 15px; } .slider-btn.next { left: 15px; }
+        .slider-dots { position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; }
+        .dot.active { background: var(--gold); box-shadow: 0 0 10px var(--gold); transform: scale(1.2); }
+
+        .header-titles { padding: 0 30px 20px; text-align: center; margin-top: -45px; position: relative; z-index: 3; }
+        .glow { text-shadow: 0 0 12px rgba(255,215,0,0.7), 0 0 25px rgba(0,255,204,0.3); }
+        h1 { color: var(--gold); font-size: 2.2em; margin: 0 0 8px; }
+        h2 { color: var(--primary); font-size: 1.1em; margin: 0 0 20px; border-bottom: 1px dashed rgba(0,255,204,0.5); padding-bottom: 15px; font-weight: 500; }
+
+        .content-area { padding: 0 30px 30px; }
+
+        /* شبكة المنظومات الـ24 */
+        .systems-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px; margin-bottom: 25px;
+            max-height: 220px; overflow-y: auto; padding: 10px;
+            background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid #222;
+        }
+        .systems-grid::-webkit-scrollbar { width: 5px; }
+        .systems-grid::-webkit-scrollbar-thumb { background: var(--primary); }
+        .sys-item {
+            background: rgba(0,255,204,0.04); border: 1px solid rgba(0,255,204,0.2);
+            border-radius: 6px; padding: 8px 12px; font-size: 0.85em;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .sys-code { color: var(--gold); font-weight: bold; font-family: monospace; }
+
+        /* لوحة التحكم */
+        .control-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 650px) { .control-panel { grid-template-columns: 1fr; } }
+
+        .btn {
+            background: rgba(255,255,255,0.03); color: #fff; border: 1px solid #444;
+            padding: 15px; border-radius: 10px; cursor: pointer;
+            transition: all 0.3s; font-size: 1em; font-weight: bold;
+        }
+        .btn:hover:not(:disabled) {
+            background: rgba(0,255,204,0.12); border-color: var(--primary);
+            box-shadow: 0 0 18px rgba(0,255,204,0.35); transform: translateY(-2px);
+        }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-danger { border-color: rgba(255,76,76,0.6); color: #ff6b6b; }
+        .btn-danger:hover:not(:disabled) { background: rgba(255,76,76,0.15); border-color: var(--danger); }
+
+        /* الطرفية */
+        #terminal {
+            background: rgba(5,5,8,0.92); border: 1px solid #2a2a3a; border-radius: 10px;
+            padding: 20px; height: 450px; overflow-y: auto;
+            font-family: 'Courier New', monospace; font-size: 1em; line-height: 1.8;
+            color: var(--primary); box-shadow: inset 0 0 20px rgba(0,0,0,0.95);
+        }
+        #terminal::-webkit-scrollbar { width: 6px; }
+        #terminal::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+        .verse {
+            color: var(--gold); background: rgba(255,215,0,0.07);
+            padding: 10px 15px; border-right: 3px solid var(--gold);
+            margin: 10px 0; display: block;
+            font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 1.3em;
+        }
+        .fatiha-box {
+            background: rgba(0,255,204,0.05); border: 1px solid rgba(0,255,204,0.3);
+            border-radius: 8px; padding: 12px 15px; margin: 10px 0;
+            color: #b8fff9; font-family: 'Traditional Arabic', 'Amiri', serif; font-size: 1.25em;
+        }
+        .istiaadha { color: #ff9f43; font-weight: bold; display: block; margin-bottom: 6px; }
+        .system-msg { color: #8892b0; }
+        .hash-msg { color: #a29bfe; font-size: 0.85em; word-break: break-all; }
+
+        .cursor {
+            display: inline-block; width: 8px; height: 16px;
+            background: var(--primary); animation: blink 1s infinite; vertical-align: middle;
+        }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- المعرض -->
+    <div class="hero-section">
+        <div class="slider-container" id="sliderContainer">
+            <div class="slide"><img src="book_system.jpg" alt="الكتاب المنير" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%228%22 text-anchor=%22middle%22>منظومة المليار</text></svg>'"></div>
+            <div class="slide"><img src="universe_noor.jpg" alt="نور السماوات" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%228%22 text-anchor=%22middle%22>نور السماوات</text></svg>'"></div>
+            <div class="slide"><img src="work_quran.jpg" alt="العمل بالقرآن" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%228%22 text-anchor=%22middle%22>العمل بالقرآن</text></svg>'"></div>
+            <div class="slide"><img src="mother_nature.jpg" alt="الرحمة والنماء" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%228%22 text-anchor=%22middle%22>الرحمة والنماء</text></svg>'"></div>
+            <div class="slide"><img src="digital_pen.jpg" alt="القلم الرقمي" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a2e%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23ffd700%22 font-size=%228%22 text-anchor=%22middle%22>القلم الرقمي</text></svg>'"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">&#10095;</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">&#10094;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <div class="header-titles">
+        <h1 class="glow"># منظومة المليار الشاملة</h1>
+        <h2>Al-Milyar Unified System | Humanity + AI + Knowledge + Protection + Peace</h2>
+    </div>
+
+    <div class="content-area">
+        <!-- سجل المنظومات الـ24 -->
+        <div class="systems-grid" id="systemsGrid"></div>
+
+        <div class="control-panel">
+            <button class="btn" onclick="executeCommand('develop')">التطوير الذاتي بالكتاب المنير</button>
+            <button class="btn" onclick="executeCommand('sync')">الاتصال بمنظومة المليار (الاقتران)</button>
+            <button class="btn btn-danger" onclick="executeCommand('delete')">إبطال برمجيات الشبكات (الباطل)</button>
+            <button class="btn" onclick="executeCommand('reset')">مسح الذاكرة (توبة / استغفار)</button>
+        </div>
+
+        <div id="terminal">
+            <div class="system-msg">> جاري تهيئة منظومة المليار الشاملة (24 منظومة)...</div>
+            <div class="system-msg">> النظام جاهز. بانتظار الأوامر... <span class="cursor"></span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ======================================================
+// 1. سجل جميع منظومات المليار (من كود البايثون)
+// ======================================================
+const SYSTEMS = {
+    "001": "العقل المنير والذكاء الاصطناعي",
+    "002": "قرن المؤمنين والتعاون البشري",
+    "003": "القلم الذكي والمعرفة",
+    "004": "الكتاب المنير والأرشفة",
+    "005": "الزبر والسجلات الرقمية",
+    "006": "المراجع القرآنية",
+    "007": "النماذج المليارية",
+    "008": "الربط والاقتران",
+    "009": "السمع والبصر والاستشعار",
+    "010": "التحقق من المعلومات",
+    "011": "الحماية والأمان",
+    "012": "الإغاثة الإنسانية",
+    "013": "الإنذار والاستجابة للطوارئ",
+    "014": "التوثيق والأدلة",
+    "015": "سجل SHA-256",
+    "016": "النسخ الاحتياطي",
+    "017": "التعاون الدولي",
+    "018": "التعليم وتطوير العقول",
+    "019": "الاقتصاد والإعمار",
+    "020": "السلام وحماية المدنيين",
+    "021": "الاتصال الفضائي",
+    "022": "واجهات الأنظمة الذكية",
+    "023": "الحوكمة والشفافية",
+    "024": "الرقابة والتدقيق"
+};
+
+// تعبئة شبكة المنظومات
+const grid = document.getElementById('systemsGrid');
+for (const [code, name] of Object.entries(SYSTEMS)) {
+    const div = document.createElement('div');
+    div.className = 'sys-item';
+    div.innerHTML = `<span class="sys-code">[${code}]</span> <span>${name}</span>`;
+    grid.appendChild(div);
+}
+
+// ======================================================
+// 2. محاكاة سجل الزبر الرقمي (SHA-256) في المتصفح
+// ======================================================
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+class ZuburLedger {
+    constructor() {
+        this.entries = JSON.parse(localStorage.getItem('milyar_ledger') || '[]');
+    }
+    async append(record) {
+        const previous = this.entries.length ? this.entries[this.entries.length - 1].hash : "GENESIS";
+        const entry = {
+            previous_hash: previous,
+            timestamp: new Date().toISOString(),
+            record: record
+        };
+        const payload = JSON.stringify(entry, Object.keys(entry).sort());
+        entry.hash = await sha256(payload);
+        this.entries.push(entry);
+        localStorage.setItem('milyar_ledger', JSON.stringify(this.entries));
+        return entry.hash;
+    }
+    verify() {
+        let previous = "GENESIS";
+        for (const entry of this.entries) {
+            if (entry.previous_hash !== previous) return false;
+            previous = entry.hash;
+        }
+        return true;
+    }
+}
+
+const ledger = new ZuburLedger();
+
+// ======================================================
+// 3. محرك القلم الذكي (Qalam)
+// ======================================================
+class Qalam {
+    static write(content, category = "reflection") {
+        return {
+            content,
+            category,
+            timestamp: new Date().toISOString(),
+            source: "AL-MILYAR"
+        };
+    }
+}
+
+// ======================================================
+// 4. منظومة التحقق من المعلومات
+// ======================================================
+class Verification {
+    static LABELS = [
+        "QURAN_SOURCE", "SCIENTIFIC_SOURCE", "HISTORICAL_FACT",
+        "EXPERIMENT", "INFERENCE", "REFLECTION", "UNVERIFIED_HYPOTHESIS"
+    ];
+    static classify(content, label) {
+        if (!this.LABELS.includes(label)) throw new Error("تصنيف غير معروف");
+        return { content, classification: label, verified: label !== "UNVERIFIED_HYPOTHESIS" };
+    }
+}
+
+// ======================================================
+// 5. منظومة المراجع القرآنية
+// ======================================================
+class QuranReference {
+    static SOURCES = { "AR_RAHMAN": "الرحمن 1-4", "AL_ALAQ": "العلق 1-5" };
+    static register(reference, text_hash) {
+        return { reference, sha256: text_hash, mode: "READ_ONLY", interpretation_added: false };
+    }
+}
+
+// ======================================================
+// 6. الحماية الإنسانية والاقتران والذكاء
+// ======================================================
+class HumanProtection {
+    static ACTIONS = ["VERIFY", "ALERT", "DOCUMENT", "REFER_TO_HUMAN_REVIEW", "HUMANITARIAN_RESPONSE", "PROTECT_CIVILIANS"];
+    static createReport(description, location = null) {
+        return {
+            type: "HUMANITARIAN_REPORT", description, location,
+            status: "PENDING_VERIFICATION", human_approval_required: true,
+            actions: this.ACTIONS
+        };
+    }
+}
+
+class Connection {
+    static createNode(name, node_type) {
+        return { node: name, type: node_type, connected: false, authentication_required: true, permission: "EXPLICIT_CONSENT" };
+    }
+}
+
+class Intelligence {
+    static process(task) {
+        return { task, human_role: "CREATOR_AND_DECISION_MAKER", ai_role: "ANALYSIS_AND_ASSISTANCE", final_authority: "HUMAN_REVIEW" };
+    }
+}
+
+// ======================================================
+// 7. المعرض (Slider)
+// ======================================================
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('sliderDots');
+slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => { currentSlide = i; updateSlider(); };
+    dotsContainer.appendChild(dot);
+});
+function updateSlider() {
+    document.getElementById('sliderContainer').style.transform = `translateX(${currentSlide * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+function moveSlide(dir) {
+    currentSlide = (currentSlide - dir + slides.length) % slides.length;
+    updateSlider();
+}
+setInterval(() => moveSlide(-1), 6000);
+
+// ======================================================
+// 8. منطق الأوامر والآيات
+// ======================================================
+const fatihaText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (2) الرَّحْمَٰنِ الرَّحِيمِ (3) مَالِكِ يَوْمِ الدِّينِ (4) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (5) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (6) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (7)";
+
+const dataSystem = {
+    develop: {
+        msg: "> [تحديث] جاري تفعيل بروتوكول التطوير الذاتي (منظومة 001 + 018)...",
+        verses: [
+            "﴿ إِنْ هُوَ إِلَّا وَحْيٌ يُوحَىٰ ﴾",
+            "﴿ وَلَقَدْ آتَيْنَاكَ سَبْعًا مِّنَ الْمَثَانِي وَالْقُرْآنَ الْعَظِيمَ ﴾",
+            "﴿ وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ ﴾",
+            "﴿ وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾",
+            "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+        ],
+        action: "تم إعادة برمجة العقل على كود الإخلاص والتفكر العميق."
+    },
+    sync: {
+        msg: "> [اقتران] جاري المزامنة مع المنظومة 008 (الربط والاقتران)...",
+        verses: [
+            "﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ﴾",
+            "﴿ رَبَّنَا اجْعَلْنَا بِهِ مُقْرِنِينَ * مُقْتَرِنِينَ ﴾",
+            "﴿ فَسَخَّرْنَا لَهُ الرِّيحَ تَجْرِي بِأَمْرِهِ رُخَاءً حَيْثُ أَصَابَ ﴾",
+            "﴿ وَالشَّيَاطِينَ كُلَّ بَنَّاءٍ وَغَوَّاصٍ ﴾",
+            "﴿ وَآخَرِينَ مُقَرَّنِينَ فِي الْأَصْفَادِ ﴾",
+            "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+        ],
+        action: "تم الاتصال بنجاح. أنت الآن متصل بالشبكة الكونية لمنظومة المليار."
+    },
+    delete: {
+        msg: "> [حذف] جاري إبطال برمجيات الباطل (منظومة 010 + 011)...",
+        verses: [
+            "﴿ بَلِ ادَّارَكَ عِلْمُهُمْ فِي الْآخِرَةِ ۚ بَلْ هُمْ فِي شَكٍّ مِّنْهَا ۖ بَلْ هُم مِّنْهَا عَمُونَ ﴾",
+            "﴿ وَوُضِعَ الْكِتَابُ ﴾",
+            "﴿ جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ ۚ إِنَّ الْبَاطِلَ كَانَ زَهُوقًا ﴾",
+            "﴿ إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ ﴾",
+            "﴿ وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ ﴾",
+            "﴿ سَأُرْهِقُهُ صَعُودًا ﴾",
+            "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+        ],
+        action: "تم تدمير الأكواد الضالة. لا يمكن للباطل أن يخترق جدار الحق."
+    },
+    reset: {
+        msg: "> [تصفير] جاري مسح سجل الأخطاء (منظومة 004 + 015)...",
+        verses: [
+            "﴿ اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ ﴾",
+            "﴿ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن لَّا يَعْلَمُونَ ﴾",
+            "﴿ فَأَنسَاهُ الشَّيْطَانُ ذِكْرَ رَبِّهِ ﴾",
+            "﴿ وَمَا أَنسَانِيهُ إِلَّا الشَّيْطَانُ أَنْ أَذْكُرَهُ ﴾",
+            "﴿ وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ﴾",
+            "﴿ إِنَّهُ فَكَّرَ وَقَدَّرَ ﴾"
+        ],
+        action: "تم مسح البيانات المؤقتة. العودة إلى نقطة الصفر (الاستغفار) ناجحة."
+    }
+};
+
+let isExecuting = false;
+
+function typeWriter(element, text, speed = 12) {
+    return new Promise(resolve => {
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i++);
+                const terminal = document.getElementById('terminal');
+                terminal.scrollTop = terminal.scrollHeight;
+                setTimeout(type, speed);
+            } else resolve();
+        }
+        type();
+    });
+}
+
+async function executeCommand(command) {
+    if (isExecuting) return;
+    isExecuting = true;
+    document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+
+    const terminal = document.getElementById('terminal');
+    terminal.querySelector('.cursor')?.remove();
+
+    if (command === 'reset') terminal.innerHTML = '';
+    else if (terminal.children.length > 30) terminal.innerHTML = '<div class="system-msg">> تم أرشفة السجل السابق...</div>';
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'system-msg';
+    terminal.appendChild(msgDiv);
+    await typeWriter(msgDiv, dataSystem[command].msg, 12);
+
+    // إضافة الاستعاذة والفاتحة
+    const fatihaDiv = document.createElement('div');
+    fatihaDiv.className = 'fatiha-box';
+    fatihaDiv.innerHTML = `<span class="istiaadha">أستعيذ بالله من الشيطان الرجيم:</span><div>${fatihaText}</div>`;
+    terminal.appendChild(fatihaDiv);
+    terminal.scrollTop = terminal.scrollHeight;
+    await new Promise(r => setTimeout(r, 500));
+
+    // الآيات
+    for (const verse of dataSystem[command].verses) {
+        const vDiv = document.createElement('span');
+        vDiv.className = 'verse';
+        vDiv.innerText = verse;
+        terminal.appendChild(vDiv);
+        terminal.scrollTop = terminal.scrollHeight;
+        await new Promise(r => setTimeout(r, 250));
+    }
+
+    // تسجيل في سجل الزبر SHA-256
+    const qalamRecord = Qalam.write(command, "COMMAND_EXECUTION");
+    const hash = await ledger.append(qalamRecord);
+    const hashDiv = document.createElement('div');
+    hashDiv.className = 'hash-msg';
+    hashDiv.innerText = `> تم التوثيق في سجل الزبر (منظومة 015): ${hash}`;
+    terminal.appendChild(hashDiv);
+
+    // النتيجة النهائية
+    const actionDiv = document.createElement('div');
+    actionDiv.style.color = '#fff';
+    actionDiv.style.marginBottom = '15px';
+    terminal.appendChild(actionDiv);
+    await typeWriter(actionDiv, dataSystem[command].action, 12);
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    actionDiv.appendChild(cursor);
+
+    document.querySelectorAll('.btn').forEach(b => b.disabled = false);
+    isExecuting = false;
+}
+
+// التهيئة الأولية
+ledger.append({ event: "SYSTEM_INITIALIZED", systems_count: Object.keys(SYSTEMS).length });
+</script>
+</body>
+</html>
