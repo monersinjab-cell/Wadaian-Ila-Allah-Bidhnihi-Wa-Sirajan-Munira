@@ -1,0 +1,89 @@
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+async function deriveAesKey(setId, password, salt) {
+    if (!password || password.length < 12) {
+        throw new Error("استخدم كلمة مرور لا تقل عن 12 حرفا.");
+    }
+
+    const verseContext =
+        `${setId}|${KEY_SETS[setId].verses.join("\n")}`;
+
+    const material = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password + "|" + verseContext),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+    );
+
+    return crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt,
+            iterations: 310000,
+            hash: "SHA-256"
+        },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+    );
+}
+
+async function encryptPayload(plainText, setId, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+
+    const key = await deriveAesKey(setId, password, salt);
+
+    const cipher = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        encoder.encode(plainText)
+    );
+
+    return [
+        "V2",
+        setId,
+        bytesToBase64(salt),
+        bytesToBase64(iv),
+        bytesToBase64(new Uint8Array(cipher))
+    ].join(":");
+}
+
+async function decryptPayload(payload, password) {
+    const parts = payload.trim().split(":");
+
+    if (parts.length !== 5 || parts[0] !== "V2") {
+        throw new Error("صيغة V2 غير صالحة.");
+    }
+
+    const [, setId, salt64, iv64, cipher64] = parts;
+
+    if (!KEY_SETS[setId]) {
+        throw new Error("مجموعة المفاتيح غير معروفة.");
+    }
+
+    const salt = base64ToBytes(salt64);
+    const iv = base64ToBytes(iv64);
+    const cipher = base64ToBytes(cipher64);
+
+    if (salt.length !== 16 || iv.length !== 12) {
+        throw new Error("بيانات التشفير غير صالحة.");
+    }
+
+    const key = await deriveAesKey(setId, password, salt);
+
+    const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv },
+        key,
+        cipher
+    );
+
+    return {
+        plainText: decoder.decode(plain),
+        setId
+    };
+}
