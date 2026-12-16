@@ -1,0 +1,34 @@
+
+set -Eeuo pipefail
+
+pkg update -y
+pkg install -y git unzip
+
+termux-setup-storage
+
+ZIP="$HOME/storage/downloads/wasiyya_original_archive_termux.zip"
+WORK="$HOME/wasiyya_archive_package"
+REPO="$HOME/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira"
+
+if [ ! -f "$ZIP" ]; then
+  echo "لم أجد الحزمة في Downloads."
+  echo "حمّل ملف wasiyya_original_archive_termux.zip أولاً ثم أعد تشغيل الأمر."
+  exit 1
+fi
+
+if [ ! -d "$REPO/.git" ]; then
+  git clone https://github.com/monersinjab-cell/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira.git "$REPO"
+fi
+
+mkdir -p "$WORK"
+unzip -o "$ZIP" -d "$WORK"
+
+if [ -e "$REPO/research/wasiyya-original-archive-2026-12-16" ]; then
+  echo "توقف: مجلد الأرشيف موجود مسبقاً. لم نستبدل أي ملف."
+  exit 1
+fi
+
+cd "$WORK"
+bash archive_to_repo.sh
+
+echo "انتهى تنفيذ الأرشفة المحلية."
