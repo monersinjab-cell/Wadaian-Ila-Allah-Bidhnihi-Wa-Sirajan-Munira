@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام التشفير بمفاتيح الآيات (حقيقي)</title>
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center, #0a0a14 0%, #000 100%);
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        color: #fff;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .container {
+        max-width: 840px;
+        width: 100%;
+        background: rgba(10, 10, 20, 0.9);
+        border: 1px solid #00ffcc;
+        border-radius: 15px;
+        padding: 28px;
+        box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+    }
+
+    .glow {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(0, 255, 204, 0.35);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ffd700;
+        font-size: 1.8em;
+        margin: 0 0 8px 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #00ffcc;
+        font-size: 1.05em;
+        margin: 0 0 22px 0;
+        border-bottom: 1px dashed #00ffcc;
+        padding-bottom: 14px;
+        font-weight: normal;
+    }
+
+    .inputs {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    @media (max-width: 650px) {
+        .inputs {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    textarea, input[type="password"] {
+        width: 100%;
+        box-sizing: border-box;
+        background: #050508;
+        color: #fff;
+        border: 1px solid #384454;
+        border-radius: 8px;
+        padding: 12px;
+        font-family: inherit;
+        font-size: 1em;
+    }
+
+    textarea {
+        min-height: 76px;
+        resize: vertical;
+    }
+
+    textarea:focus, input:focus {
+        outline: none;
+        border-color: #00ffcc;
+    }
+
+    .control-panel {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .control-panel {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 460px) {
+        .control-panel {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .btn {
+        background: rgba(255, 255, 255, 0.03);
+        color: #fff;
+        border: 1px solid #444;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        font-size: 0.95em;
+        font-weight: bold;
+    }
+
+    .btn:hover:not(:disabled) {
+        background: rgba(0, 255, 204, 0.12);
+        border-color: #00ffcc;
+        transform: translateY(-1px);
+    }
+
+    .btn-gold {
+        border-color: #ffd700;
+        color: #ffd700;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+        background: rgba(255, 215, 0, 0.12);
+        border-color: #ffd700;
+    }
+
+    .btn-danger {
+        border-color: #ff4c4c;
+        color: #ff6b6b;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+        background: rgba(255, 76, 76, 0.12);
+        border-color: #ff4c4c;
+    }
+
+    #terminal {
+        background: #050508;
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 18px;
+        height: 340px;
+        overflow-y: auto;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.98em;
+        line-height: 1.85;
+        color: #00ffcc;
+    }
+
+    .verse {
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.07);
+        padding: 8px 12px;
+        border-right: 3px solid #ffd700;
+        margin: 8px 0;
+        display: block;
+        font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+        font-size: 1.3em;
+        line-height: 1.9;
+        border-radius: 6px;
+    }
+
+    .cipher-box {
+        background: rgba(0, 255, 204, 0.06);
+        border: 1px solid rgba(0, 255, 204, 0.35);
+        color: #e6fffa;
+        padding: 10px 12px;
+        border-radius: 6px;
+        margin: 10px 0;
+        word-break: break-all;
+        user-select: all;
+    }
+
+    .basmala {
+        color: #fff;
+        text-align: center;
+        font-family: 'Traditional Arabic', 'Amiri', serif;
+        font-size: 1.4em;
+        padding: 8px;
+        margin: 6px 0;
+        display: block;
+    }
+
+    .system-msg { color: #8892b0; }
+    .success-msg { color: #00ff7f; }
+    .error-msg { color: #ff5c5c; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="glow">🔐 نظام التشفير بمفاتيح الآيات</h1>
+    <h2>تشفير وفك تشفير حقيقي (AES-GCM) مشتق من مجموعات الآيات</h2>
+
+    <div class="inputs">
+        <textarea id="inputText" placeholder="اكتب النص المراد تشفيره هنا، أو الصق نصًا مشفرًا لفك تشفيره أو تبديل شيفرته..."></textarea>
+        <input type="password" id="extraSecret" placeholder="رمز سري إضافي (اختياري)">
+    </div>
+
+    <div class="control-panel">
+        <button class="btn btn-gold" id="btnEncrypt">🔒 تشفير النص</button>
+        <button class="btn" id="btnDecrypt">🔓 فك التشفير</button>
+        <button class="btn" id="btnRotate">🔄 تبديل الشيفرة (إلى مجموعة أخرى)</button>
+        <button class="btn" id="btnShowVerses">📖 عرض آيات المفتاح الحالي</button>
+        <button class="btn btn-danger" id="btnClear">🧹 مسح الشاشة</button>
+    </div>
+
+    <div id="terminal">
+        <span class="system-msg">> النظام جاهز. أدخل نصًا ثم اختر عملية التشفير أو فك التشفير أو تبديل الشيفرة.</span>
+    </div>
+</div>
+
+<script>
+const terminal = document.getElementById('terminal');
+const inputText = document.getElementById('inputText');
+const extraSecret = document.getElementById('extraSecret');
+
+const BASMALA = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+const ISTIADHA = 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ';
+const FATIHA = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (2) الرَّحْمَٰنِ الرَّحِيمِ (3) مَالِكِ يَوْمِ الدِّينِ (4) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (5) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (6) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (7)';
+
+// مجموعات الآيات المستخدمة لاشتقاق مفاتيح التشفير
+const KEY_SETS = {
+    setA: {
+        name: 'المجموعة الأولى (الفتح والبيان)',
+        verses: [
+            FATIHA,
+            'الم، المر، المص، الر، كهيعص، طسم، طس، يس، حم عسق، حم، ق، ص، طه، ن',
+            'وَالْقَلَمِ وَمَا يَسْطُرُونَ',
+            'كِتَابٌ مَرْقُومٌ',
+            'وَيَخْلُقُ مَا لَا تَعْلَمُونَ',
+            'وَلَا يَحِيقُ الْمَكْرُ السَّيِّئُ إِلَّا بِأَهْلِهِ',
+            'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ',
+            'وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ'
+        ]
+    },
+    setB: {
+        name: 'المجموعة الثانية (الإحاطة والكتمان)',
+        verses: [
+            FATIHA,
+            'وَلَقَدْ آتَيْنَاكَ سَبْعًا مِّنَ الْمَثَانِي وَالْقُرْآنَ الْعَظِيمَ',
+            'إِنَّهُ لَقُرْآنٌ كَرِيمٌ فِي كِتَابٍ مَّكْنُونٍ لَّا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ',
+            'وَمَا مِنْ غَائِبَةٍ فِي السَّمَاوَاتِ وَالْأَرْضِ إِلَّا فِي كِتَابٍ مُّبِينٍ',
+            'وَهُمْ لَا يَشْعُرُونَ',
+            'وَلَا يَحِيقُ الْمَكْرُ السَّيِّئُ إِلَّا بِأَهْلِهِ',
+            'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ',
+            'وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ'
+        ]
+    },
+    setC: {
+        name: 'المجموعة الثالثة (العلم والحفظ)',
+        verses: [
+            FATIHA,
+            'رَبَّنَا إِنَّكَ تَعْلَمُ مَا نُخْفِي وَمَا نُعْلِنُ وَمَا يَخْفَىٰ عَلَى اللَّهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ',
+            'يُثَبِّتُ اللَّهُ الَّذِينَ آمَنُوا بِالْقَوْلِ الثَّابِتِ فِي الْحَيَاةِ الدُّنْيَا وَفِي الْآخِرَةِ',
+            'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ',
+            'رَبَّنَا إِنَّكَ وَسِعْتَ كُلَّ شَيْءٍ رَّحْمَةً وَعِلْمًا',
+            'سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ',
+            'الرَّحْمَٰنُ عَلَّمَ الْقُرْآنَ'
+        ]
+    }
+};
+
+let currentKey = 'setA';
+
+function appendLine(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    terminal.appendChild(div);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+function appendVerse(text) {
+    const span = document.createElement('span');
+    span.className = 'verse';
+    span.textContent = text;
+    terminal.appendChild(span);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+function renderVerses(setObj) {
+    appendLine(`<span class="system-msg">> ${setObj.name}</span>`);
+    const b1 = document.createElement('span');
+    b1.className = 'basmala';
+    b1.textContent = ISTIADHA;
+    terminal.appendChild(b1);
+
+    const b2 = document.createElement('span');
+    b2.className = 'basmala';
+    b2.textContent = BASMALA;
+    terminal.appendChild(b2);
+
+    setObj.verses.forEach(v => appendVerse(v));
+}
+
+// اشتقاق مفتاح AES-GCM من نص الآيات + الرمز الإضافي
+async function deriveAesKey(setId, extra) {
+    const setObj = KEY_SETS[setId];
+    const material = `${setId}|${setObj.verses.join('\n')}|${extra || ''}`;
+    const enc = new TextEncoder();
+    const hashBuffer = await crypto.subtle.digest('SHA-256', enc.encode(material));
+    return crypto.subtle.importKey('raw', hashBuffer, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+function bytesToBase64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+}
+
+function base64ToBytes(b64) {
+    const bin = atob(b64.trim());
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+}
+
+// صيغة النص المشفر: V1:<setId>:<ivBase64>:<cipherBase64>
+async function encryptPayload(plainText, setId, extra) {
+    const key = await deriveAesKey(setId, extra);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(plainText);
+    const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+    return `V1:${setId}:${bytesToBase64(iv)}:${bytesToBase64(new Uint8Array(cipherBuf))}`;
+}
+
+async function decryptPayload(payload, extra) {
+    const parts = payload.trim().split(':');
+    if (parts.length !== 4 || parts[0] !== 'V1') {
+        throw new Error('صيغة النص المشفر غير صالحة أو ناقصة.');
+    }
+    const [, setId, ivB64, ctB64] = parts;
+    if (!KEY_SETS[setId]) {
+        throw new Error('معرّف مجموعة الآيات غير معروف.');
+    }
+    const key = await deriveAesKey(setId, extra);
+    const iv = base64ToBytes(ivB64);
+    const ct = base64ToBytes(ctB64);
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+    return { plainText: new TextDecoder().decode(plainBuf), setId };
+}
+
+document.getElementById('btnEncrypt').addEventListener('click', async () => {
+    const text = inputText.value.trim();
+    if (!text) {
+        appendLine('<span class="error-msg">> يرجى إدخال نص لتشفيره.</span>');
+        return;
+    }
+    try {
+        const cipherText = await encryptPayload(text, currentKey, extraSecret.value);
+        appendLine(`<span class="success-msg">> تم التشفير فعليًا باستخدام ${KEY_SETS[currentKey].name}:</span>`);
+        const box = document.createElement('div');
+        box.className = 'cipher-box';
+        box.textContent = cipherText;
+        terminal.appendChild(box);
+        inputText.value = cipherText;
+        terminal.scrollTop = terminal.scrollHeight;
+    } catch (e) {
+        appendLine(`<span class="error-msg">> تعذر التشفير: ${e.message}</span>`);
+    }
+});
+
+document.getElementById('btnDecrypt').addEventListener('click', async () => {
+    const text = inputText.value.trim();
+    if (!text) {
+        appendLine('<span class="error-msg">> يرجى إدخال نص مشفر لفك تشفيره.</span>');
+        return;
+    }
+    try {
+        const { plainText, setId } = await decryptPayload(text, extraSecret.value);
+        appendLine(`<span class="success-msg">> تم فك التشفير بنجاح (المفتاح: ${KEY_SETS[setId].name}):</span>`);
+        const box = document.createElement('div');
+        box.className = 'cipher-box';
+        box.textContent = plainText;
+        terminal.appendChild(box);
+        inputText.value = plainText;
+        terminal.scrollTop = terminal.scrollHeight;
+    } catch (e) {
+        appendLine('<span class="error-msg">> فشل فك التشفير: تأكد من صحة النص المشفر ومن مطابقة الرمز السري الإضافي إن وُجد.</span>');
+    }
+});
+
+document.getElementById('btnRotate').addEventListener('click', async () => {
+    const text = inputText.value.trim();
+    if (!text) {
+        appendLine('<span class="error-msg">> أدخل نصًا مشفرًا أولًا لتبديل شيفرته إلى مجموعة آيات أخرى.</span>');
+        return;
+    }
+    try {
+        const { plainText, setId } = await decryptPayload(text, extraSecret.value);
+        const order = ['setA', 'setB', 'setC'];
+        const nextSet = order[(order.indexOf(setId) + 1) % order.length];
+        currentKey = nextSet;
+        const reEncrypted = await encryptPayload(plainText, nextSet, extraSecret.value);
+        appendLine(`<span class="success-msg">> تم تبديل الشيفرة من (${KEY_SETS[setId].name}) إلى (${KEY_SETS[nextSet].name}):</span>`);
+        const box = document.createElement('div');
+        box.className = 'cipher-box';
+        box.textContent = reEncrypted;
+        terminal.appendChild(box);
+        inputText.value = reEncrypted;
+        terminal.scrollTop = terminal.scrollHeight;
+    } catch (e) {
+        appendLine('<span class="error-msg">> تعذر تبديل الشيفرة: النص المدخل ليس نصًا مشفرًا صالحًا أو الرمز السري مختلف.</span>');
+    }
+});
+
+document.getElementById('btnShowVerses').addEventListener('click', () => {
+    renderVerses(KEY_SETS[currentKey]);
+});
+
+document.getElementById('btnClear').addEventListener('click', () => {
+    terminal.innerHTML = '<span class="system-msg">> تم مسح الشاشة.</span>';
+});
+</script>
+</body>
+</html>
