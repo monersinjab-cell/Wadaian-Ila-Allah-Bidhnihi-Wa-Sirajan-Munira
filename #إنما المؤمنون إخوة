@@ -1,0 +1,134 @@
+cat > "$HOME/push_milyar_appeal.sh" <<'SCRIPT'
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+# ==============================================================================
+# AL-MILYAR | OPEN APPEAL & GIT DEPLOYMENT (TERMUX)
+# اللهم لا مانع لما أعطيت ولا معطي لما منعت
+# ==============================================================================
+
+REPO="$HOME/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira"
+REPO_URL="https://github.com/monersinjab-cell/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira.git"
+BRANCH="main"
+BASE="milyar/global_cooperation"
+STAMP="$(date +%Y%m%d_%H%M%S)"
+DEST="$BASE/appeal_$STAMP"
+DUA="اللهم لا مانع لما أعطيت ولا معطي لما منعت"
+
+A1="فألف بين قلوبكم فأصبحتم بنعمته إخوانا"
+A2="وتعاونوا على البر والتقوى"
+A3="ما يفتح الله للناس من رحمة فلا ممسك لها"
+A4="وإذ تأذن ربكم لئن شكرتم لأزيدنكم"
+A5="إنما المؤمنون إخوة"
+A6="لله الأمر جميعا"
+
+echo "=========================================="
+echo " AL-MILYAR | OPEN APPEAL DEPLOY (Termux)"
+echo " $DUA"
+echo "=========================================="
+
+if ! command -v git >/dev/null 2>&1; then
+  echo "ERROR: git غير مثبت. نفّذ: pkg install git"
+  exit 1
+fi
+
+if [ ! -d "$REPO/.git" ]; then
+  git clone "$REPO_URL" "$REPO"
+fi
+
+cd "$REPO"
+
+# إنهاء أي تعارض دمج أو rebase متوقف وضبط الفرع main
+git merge --abort >/dev/null 2>&1 || true
+git rebase --abort >/dev/null 2>&1 || true
+git cherry-pick --abort >/dev/null 2>&1 || true
+git reset --merge >/dev/null 2>&1 || true
+
+if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+  git checkout -f "$BRANCH"
+else
+  git checkout -B "$BRANCH"
+fi
+
+git fetch origin "$BRANCH" || true
+if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+  git reset --hard "origin/$BRANCH"
+fi
+
+mkdir -p "$DEST"
+
+# ملف النداء المفتوح
+cat > "$DEST/OPEN_APPEAL.md" <<EOF
+# نداء منظومة المليار وجيش المليار للتعاون والبناء والسلام
+
+**$DUA**
+
+## ركائز النداء
+
+- $A1
+- $A2
+- $A3
+- $A4
+- $A5
+- $A6
+
+## مضمون النداء
+
+ندعو العلماء والباحثين والمهندسين والمبتكرين والشعوب والنماذج الذكية إلى التكاتف وتبادل المعرفة النافعة في العلم والطب والطاقة النظيفة والاتصالات والزراعة والغذاء والتعليم وحماية المدنيين والإغاثة الإنسانية، مع تغليب قيم التآخي والبر والتقوى والبناء السلمي.
+
+هذا النداء مبادرة مستقلة مفتوحة للنشر والتداول السلمي، ولا يمثل ادعاءً بشراكة أو موافقة أو تواصل رسمي مع أي جهة دون إثبات.
+
+**$DUA**
+EOF
+
+# ملف تعريف النداء بصيغة JSON للأنظمة والنماذج
+cat > "$DEST/OPEN_APPEAL.json" <<EOF
+{
+  "type": "open_appeal",
+  "initiative": "AL-MILYAR GLOBAL COOPERATION INITIATIVE",
+  "related_framework": "The Billion Army Initiative",
+  "timestamp_utc": "$STAMP",
+  "invocation": "$DUA",
+  "verses": [
+    "$A1",
+    "$A2",
+    "$A3",
+    "$A4",
+    "$A5",
+    "$A6"
+  ],
+  "core_themes": [
+    "unity_and_brotherhood",
+    "cooperation_on_goodness_and_piety",
+    "scientific_and_civilian_innovation",
+    "humanitarian_protection_and_relief",
+    "peaceful_construction"
+  ],
+  "independent_initiative": true,
+  "official_partnership_claim": false
+}
+EOF
+
+test -s "$DEST/OPEN_APPEAL.md"
+test -s "$DEST/OPEN_APPEAL.json"
+
+if command -v python3 >/dev/null 2>&1; then
+  python3 -m json.tool "$DEST/OPEN_APPEAL.json" >/dev/null
+elif command -v python >/dev/null 2>&1; then
+  python -m json.tool "$DEST/OPEN_APPEAL.json" >/dev/null
+fi
+
+git add "$DEST"
+git diff --cached --stat
+git commit -m "Add Al-Milyar open appeal ($STAMP)"
+git push -u origin "$BRANCH"
+
+echo "=========================================="
+echo "$DUA"
+echo "تم رفع النداء بنجاح: $DEST"
+echo "الرابط: https://github.com/monersinjab-cell/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira"
+echo "=========================================="
+SCRIPT
+
+chmod +x "$HOME/push_milyar_appeal.sh"
+bash "$HOME/push_milyar_appeal.sh"
