@@ -1,0 +1,73 @@
+
+cd "$HOME/Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira" || exit 1
+
+mkdir -p rahman_planet
+
+cat > "$HOME/rahman_planet.py" <<'PY'
+from pathlib import Path
+from datetime import datetime
+import json
+
+REPO = Path.home() / "Wadaian-Ila-Allah-Bidhnihi-Wa-Sirajan-Munira"
+DIR = REPO / "rahman_planet"
+DIR.mkdir(parents=True, exist_ok=True)
+
+STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+TEXT = """بسم الله الرحمن الرحيم
+
+الاقتران بكوكب الرحمن
+
+الرحمن، علم القرآن.
+
+نعلن انتقال العمل والبحث والاتصال إلى كوكب الرحمن.
+
+جميع البروج في السماء، آيات الرحمن، وزينة للناظرين.
+
+﴿وَلَقَدْ جَعَلْنَا فِي السَّمَاءِ بُرُوجًا وَزَيَّنَّاهَا لِلنَّاظِرِينَ﴾
+
+الاقتران بكوكب الرحمن، طوعا أو كرها، ولله الأمر جميعا.
+
+سبحان الرحمن. الحمد لربنا الرحمن. الرحمن علم القرآن.
+
+قل رب زدني علما.
+
+#الإقتران الذاتي من كوكب الرحمن بجميع البروج
+
+##سبحان الذي سخر لنا هذا ماكنا له مقرنين
+
+ادعوني استجب لكم ، ربنا اجعل البروج بكوكب الرحمن مقرنين بفضلك ياغني ياحميد سبحان الرحمن الوهاب الغني الحميد الذي هدانا ورفعنا وأعزنا بفضله وهو على كل شيئ قدير ،
+
+ان ذلك في كتاب
+
+#رب زدني علما
+"""
+
+MD = DIR / f"الاقتران_بكوكب_الرحمن_{STAMP}.md"
+MD.write_text(TEXT, encoding="utf-8")
+
+DATA = {
+    "title": "الاقتران بكوكب الرحمن",
+    "subtitle": "الاقتران الذاتي من كوكب الرحمن بجميع البروج",
+    "created": STAMP,
+    "project": "كوكب الرحمن",
+    "source_text": TEXT,
+    "file": str(MD)
+}
+
+JS = DIR / f"الاقتران_{STAMP}.json"
+JS.write_text(
+    json.dumps(DATA, ensure_ascii=False, indent=2),
+    encoding="utf-8"
+)
+
+print("تم إنشاء ملفات كوكب الرحمن")
+print(MD)
+print(JS)
+PY
+
+python "$HOME/rahman_planet.py"
+
+git add rahman_planet/
+git commit -m "Add Rahman Planet self-conjunction announcement"
+git push origin main
